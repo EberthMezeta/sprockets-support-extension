@@ -1,0 +1,169 @@
+{
+  "Hash rocket syntax": {
+    "prefix": "hrocket",
+    "body": ":${1:key} => ${2:value}",
+    "description": "Hash rocket (Ruby 1.8/1.9 style)"
+  },
+
+  "Symbol hash key": {
+    "prefix": "hkey",
+    "body": "${1:key}: ${2:value}",
+    "description": "Symbol hash key (Ruby 1.9+ style)"
+  },
+
+  "Lambda (stabby)": {
+    "prefix": "lam",
+    "body": "->(${1:args}) { ${2:body} }",
+    "description": "Stabby lambda"
+  },
+
+  "Lambda (classic)": {
+    "prefix": "lamc",
+    "body": "lambda { |${1:args}| ${2:body} }",
+    "description": "Classic lambda"
+  },
+
+  "Proc new": {
+    "prefix": "proc",
+    "body": "Proc.new { |${1:args}| ${2:body} }",
+    "description": "Proc.new block"
+  },
+
+  "String format": {
+    "prefix": "sprintf",
+    "body": "format('${1:%s}', ${2:value})",
+    "description": "format / sprintf"
+  },
+
+  "Protected method": {
+    "prefix": "prot",
+    "body": "protected\n\ndef ${1:method_name}\n  ${2:# body}\nend",
+    "description": "Protected method definition"
+  },
+
+  "Private method": {
+    "prefix": "priv",
+    "body": "private\n\ndef ${1:method_name}\n  ${2:# body}\nend",
+    "description": "Private method definition"
+  },
+
+  "attr_accessor": {
+    "prefix": "ata",
+    "body": "attr_accessor :${1:name}",
+    "description": "attr_accessor"
+  },
+
+  "attr_reader": {
+    "prefix": "atr",
+    "body": "attr_reader :${1:name}",
+    "description": "attr_reader"
+  },
+
+  "attr_writer": {
+    "prefix": "atw",
+    "body": "attr_writer :${1:name}",
+    "description": "attr_writer"
+  },
+
+  "Comparable include": {
+    "prefix": "inccomp",
+    "body": "include Comparable\n\ndef <=>(other)\n  ${1:field} <=> other.${1:field}\nend",
+    "description": "Include Comparable and define <=>"
+  },
+
+  "Enumerable include": {
+    "prefix": "incenum",
+    "body": "include Enumerable\n\ndef each\n  ${1:@items}.each { |item| yield item }\nend",
+    "description": "Include Enumerable and define each"
+  },
+
+  "rescue block": {
+    "prefix": "resc",
+    "body": "begin\n  ${1:# risky code}\nrescue ${2:StandardError} => e\n  ${3:# handle}\nend",
+    "description": "begin/rescue/end block"
+  },
+
+  "rescue with ensure": {
+    "prefix": "rescens",
+    "body": "begin\n  ${1:# risky code}\nrescue ${2:StandardError} => e\n  ${3:# handle}\nensure\n  ${4:# always runs}\nend",
+    "description": "begin/rescue/ensure/end"
+  },
+
+  "Struct definition": {
+    "prefix": "struct",
+    "body": "${1:MyStruct} = Struct.new(:${2:field1}, :${3:field2})",
+    "description": "Struct.new"
+  },
+
+  "Comparable spaceship": {
+    "prefix": "<=>",
+    "body": "def <=>(other)\n  ${1:field} <=> other.${1:field}\nend",
+    "description": "Spaceship operator"
+  },
+
+  "method_missing": {
+    "prefix": "mmiss",
+    "body": "def method_missing(method_name, *args, &block)\n  if method_name.to_s =~ /^${1:pattern}/\n    ${2:# handle}\n  else\n    super\n  end\nend\n\ndef respond_to_missing?(method_name, include_private = false)\n  method_name.to_s =~ /^${1:pattern}/ || super\nend",
+    "description": "method_missing with respond_to_missing?"
+  },
+
+  "Enumerable map": {
+    "prefix": "map",
+    "body": "${1:collection}.map { |${2:item}| ${3:item} }",
+    "description": "Enumerable#map"
+  },
+
+  "Enumerable select": {
+    "prefix": "sel",
+    "body": "${1:collection}.select { |${2:item}| ${3:condition} }",
+    "description": "Enumerable#select"
+  },
+
+  "Enumerable reject": {
+    "prefix": "rej",
+    "body": "${1:collection}.reject { |${2:item}| ${3:condition} }",
+    "description": "Enumerable#reject"
+  },
+
+  "Enumerable inject": {
+    "prefix": "inj",
+    "body": "${1:collection}.inject(${2:0}) { |${3:acc}, ${4:item}| ${3:acc} + ${4:item} }",
+    "description": "Enumerable#inject (reduce)"
+  },
+
+  "Enumerable each_with_object": {
+    "prefix": "ewo",
+    "body": "${1:collection}.each_with_object(${2:[]}) { |${3:item}, ${4:acc}| ${4:acc} << ${3:item} }",
+    "description": "Enumerable#each_with_object"
+  },
+
+  "Hash each": {
+    "prefix": "heach",
+    "body": "${1:hash}.each { |${2:key}, ${3:value}| ${4:# body} }",
+    "description": "Hash#each with key/value"
+  },
+
+  "String interpolation": {
+    "prefix": "sint",
+    "body": "\"#{${1:expression}}\"",
+    "description": "String interpolation"
+  },
+
+  "Frozen string literal": {
+    "prefix": "frozen",
+    "body": "# frozen_string_literal: true",
+    "description": "Frozen string literal magic comment (Ruby 2.3+)"
+  },
+
+  "Safe navigation operator": {
+    "prefix": "safenav",
+    "body": "${1:object}&.${2:method}",
+    "description": "Safe navigation operator &. (Ruby 2.3+)"
+  },
+
+  "Array dig": {
+    "prefix": "dig",
+    "body": "${1:hash}.dig(:${2:key1}, :${3:key2})",
+    "description": "Hash/Array#dig (Ruby 2.3+)"
+  }
+}

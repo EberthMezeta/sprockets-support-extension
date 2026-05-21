@@ -1,0 +1,54 @@
+{
+  "name": "sprockets-support",
+  "displayName": "Sprockets Support",
+  "description": "Sprockets asset pipeline support: directive autocomplete, Go to Definition, hover docs, and Ruby 2.x / Rails 4.x snippets",
+  "version": "1.0.0",
+  "publisher": "eberth",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages", "Snippets"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:coffeescript",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less",
+    "onLanguage:ruby"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "javascript",
+        "extensions": [".js.erb"]
+      },
+      {
+        "id": "css",
+        "extensions": [".css.erb"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "ruby",
+        "path": "./snippets/ruby2.json"
+      },
+      {
+        "language": "ruby",
+        "path": "./snippets/rails4.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "before_filter": {
+    "prefix": "bef",
+    "body": "before_filter :${1:method_name}${2:, only: [:${3:action}]}",
+    "description": "before_filter (Rails 4 — deprecated in Rails 5 in favor of before_action)"
+  },
+
+  "after_filter": {
+    "prefix": "aft",
+    "body": "after_filter :${1:method_name}${2:, only: [:${3:action}]}",
+    "description": "after_filter (Rails 4)"
+  },
+
+  "around_filter": {
+    "prefix": "arof",
+    "body": "around_filter :${1:method_name}",
+    "description": "around_filter (Rails 4)"
+  },
+
+  "attr_accessible": {
+    "prefix": "atac",
+    "body": "attr_accessible :${1:field1}, :${2:field2}",
+    "description": "attr_accessible — Rails 3/4 mass assignment protection"
+  },
+
+  "attr_protected": {
+    "prefix": "atpro",
+    "body": "attr_protected :${1:field}",
+    "description": "attr_protected — blacklist for mass assignment"
+  },
+
+  "scope with hash": {
+    "prefix": "scope",
+    "body": "scope :${1:name}, where(${2:conditions})",
+    "description": "scope with hash conditions (Rails 3/4 style)"
+  },
+
+  "scope with lambda": {
+    "prefix": "scopel",
+    "body": "scope :${1:name}, -> { where(${2:column}: ${3:value}) }",
+    "description": "scope with lambda (Rails 4)"
+  },
+
+  "has_many": {
+    "prefix": "hm",
+    "body": "has_many :${1:models}${2:, dependent: :destroy}",
+    "description": "has_many association"
+  },
+
+  "has_one": {
+    "prefix": "ho",
+    "body": "has_one :${1:model}${2:, dependent: :destroy}",
+    "description": "has_one association"
+  },
+
+  "belongs_to": {
+    "prefix": "bt",
+    "body": "belongs_to :${1:model}",
+    "description": "belongs_to association"
+  },
+
+  "has_and_belongs_to_many": {
+    "prefix": "habtm",
+    "body": "has_and_belongs_to_many :${1:models}",
+    "description": "has_and_belongs_to_many (HABTM)"
+  },
+
+  "has_many through": {
+    "prefix": "hmt",
+    "body": "has_many :${1:models}, through: :${2:join_table}",
+    "description": "has_many :through"
+  },
+
+  "validates presence": {
+    "prefix": "valp",
+    "body": "validates :${1:field}, presence: true",
+    "description": "validates presence"
+  },
+
+  "validates uniqueness": {
+    "prefix": "valu",
+    "body": "validates :${1:field}, uniqueness: true",
+    "description": "validates uniqueness"
+  },
+
+  "validates length": {
+    "prefix": "vall",
+    "body": "validates :${1:field}, length: { minimum: ${2:1}, maximum: ${3:255} }",
+    "description": "validates length"
+  },
+
+  "validates format": {
+    "prefix": "valf",
+    "body": "validates :${1:field}, format: { with: /${2:regex}/ }",
+    "description": "validates format"
+  },
+
+  "validates numericality": {
+    "prefix": "valn",
+    "body": "validates :${1:field}, numericality: { greater_than: ${2:0} }",
+    "description": "validates numericality"
+  },
+
+  "validate custom": {
+    "prefix": "valc",
+    "body": "validate :${1:method_name}\n\ndef ${1:method_name}\n  errors.add(:${2:field}, '${3:message}') unless ${4:condition}\nend",
+    "description": "Custom validation method"
+  },
+
+  "Migration create_table": {
+    "prefix": "mct",
+    "body": "create_table :${1:table_name} do |t|\n  t.string  :${2:column}\n  t.timestamps null: false\nend",
+    "description": "Migration: create_table"
+  },
+
+  "Migration add_column": {
+    "prefix": "mac",
+    "body": "add_column :${1:table}, :${2:column}, :${3:string}",
+    "description": "Migration: add_column"
+  },
+
+  "Migration add_index": {
+    "prefix": "mai",
+    "body": "add_index :${1:table}, :${2:column}${3:, unique: true}",
+    "description": "Migration: add_index"
+  },
+
+  "Migration remove_column": {
+    "prefix": "mrc",
+    "body": "remove_column :${1:table}, :${2:column}",
+    "description": "Migration: remove_column"
+  },
+
+  "respond_to block": {
+    "prefix": "respto",
+    "body": "respond_to do |format|\n  format.html\n  format.json { render json: ${1:@object} }\nend",
+    "description": "respond_to with html/json"
+  },
+
+  "render json": {
+    "prefix": "renj",
+    "body": "render json: ${1:@object}${2:, status: :ok}",
+    "description": "render json:"
+  },
+
+  "redirect_to with notice": {
+    "prefix": "redir",
+    "body": "redirect_to ${1:path}, notice: '${2:Message}'",
+    "description": "redirect_to with notice"
+  },
+
+  "params.require.permit": {
+    "prefix": "params",
+    "body": "params.require(:${1:model}).permit(:${2:field1}, :${3:field2})",
+    "description": "Strong parameters (Rails 4)"
+  },
+
+  "routes resources": {
+    "prefix": "res",
+    "body": "resources :${1:models}${2: do\n  ${3:# nested}\nend}",
+    "description": "resources route"
+  },
+
+  "routes namespace": {
+    "prefix": "ns",
+    "body": "namespace :${1:admin} do\n  resources :${2:models}\nend",
+    "description": "namespace route block"
+  },
+
+  "routes get": {
+    "prefix": "rget",
+    "body": "get '${1:path}', to: '${2:controller}#${3:action}'",
+    "description": "Named GET route"
+  },
+
+  "routes member": {
+    "prefix": "rmem",
+    "body": "member do\n  get :${1:action}\nend",
+    "description": "Member route block"
+  },
+
+  "routes collection": {
+    "prefix": "rcol",
+    "body": "collection do\n  get :${1:action}\nend",
+    "description": "Collection route block"
+  },
+
+  "ERB output tag": {
+    "prefix": "erb=",
+    "body": "<%= ${1:expression} %>",
+    "description": "ERB output tag"
+  },
+
+  "ERB silent tag": {
+    "prefix": "erb-",
+    "body": "<% ${1:code} %>",
+    "description": "ERB silent tag"
+  },
+
+  "link_to": {
+    "prefix": "lto",
+    "body": "<%= link_to '${1:label}', ${2:path} %>",
+    "description": "link_to helper"
+  },
+
+  "link_to with method": {
+    "prefix": "ltodel",
+    "body": "<%= link_to '${1:Delete}', ${2:object_path}, method: :delete, data: { confirm: '${3:Are you sure?}' } %>",
+    "description": "link_to with DELETE method and confirm"
+  },
+
+  "form_for": {
+    "prefix": "ff",
+    "body": "<%= form_for ${1:@object} do |f| %>\n  <div class=\"field\">\n    <%= f.label :${2:field} %>\n    <%= f.text_field :${2:field} %>\n  </div>\n  <div class=\"actions\">\n    <%= f.submit %>\n  </div>\n<% end %>",
+    "description": "form_for (Rails 4)"
+  },
+
+  "simple_form_for": {
+    "prefix": "sff",
+    "body": "<%= simple_form_for ${1:@object} do |f| %>\n  <%= f.input :${2:field} %>\n  <%= f.submit %>\n<% end %>",
+    "description": "simple_form_for"
+  },
+
+  "content_tag": {
+    "prefix": "ctag",
+    "body": "<%= content_tag :${1:div}, class: '${2:css-class}' do %>\n  ${3:content}\n<% end %>",
+    "description": "content_tag helper"
+  },
+
+  "render partial": {
+    "prefix": "rpart",
+    "body": "<%= render partial: '${1:partial}', locals: { ${2:var}: ${3:@var} } %>",
+    "description": "render partial with locals"
+  },
+
+  "render collection": {
+    "prefix": "rcoll",
+    "body": "<%= render partial: '${1:partial}', collection: ${2:@items} %>",
+    "description": "render collection partial"
+  },
+
+  "t helper (i18n)": {
+    "prefix": "ti18n",
+    "body": "<%= t('${1:key}') %>",
+    "description": "I18n translation helper"
+  },
+
+  "image_tag": {
+    "prefix": "imgt",
+    "body": "<%= image_tag '${1:image.png}', alt: '${2:description}' %>",
+    "description": "image_tag asset helper"
+  },
+
+  "javascript_include_tag": {
+    "prefix": "jst",
+    "body": "<%= javascript_include_tag '${1:application}' %>",
+    "description": "javascript_include_tag"
+  },
+
+  "stylesheet_link_tag": {
+    "prefix": "slt",
+    "body": "<%= stylesheet_link_tag '${1:application}', media: 'all' %>",
+    "description": "stylesheet_link_tag"
+  }
+}
