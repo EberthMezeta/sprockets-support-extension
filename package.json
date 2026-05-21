@@ -4,6 +4,12 @@
   "description": "Sprockets asset pipeline support: directive autocomplete, Go to Definition, hover docs, and Ruby 2.x / Rails 4.x snippets",
   "version": "1.0.0",
   "publisher": "eberth",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EberthMezeta/sprockets-support-extension"
+  },
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
